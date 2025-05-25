@@ -1,0 +1,20 @@
+﻿@model int
+<div class="container row">
+    <div class="col-12 text-center">
+        <h1 class="text-primary text-center">Orden Procesada Correctamente</h1><br />
+        <img src="~/images/confirmacion.jpg" width="50%" />
+    </div>
+    <div class="col-12 text-center" style="color:maroon">
+        <br />
+        ¡Gracias Por tu orden! <br />
+        ¡Hemos recibido tu orden y nosotros te enviaremos un email pronto!
+        <br />
+        Tu numero de Orden es : @Model
+
+        <div class="text-center">
+            <a asp-area="Inventario" asp-controller="Home" asp-action="Index" class="btn btn-success">Salir</a>
+        </div>
+
+    </div>
+
+</div>

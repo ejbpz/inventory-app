@@ -1,0 +1,27 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using SistemaInventario.Modelos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SistemaInventario.AccesoDatos.Configuracion
+{
+    internal class InventarioDetalleConfiguracion : IEntityTypeConfiguration<InventarioDetalle>
+    {
+        public void Configure(EntityTypeBuilder<InventarioDetalle> builder)
+        {
+            builder.Property(x => x.Id).IsRequired();
+            builder.Property(x => x.InventarioID).IsRequired();
+            builder.Property(x => x.ProductoID).IsRequired();
+            builder.Property(x => x.StockAnterior).IsRequired();
+            builder.Property(x => x.Cantidad).IsRequired();
+
+            // Relaciones
+            builder.HasOne(x => x.Inventario).WithMany().HasForeignKey(x => x.InventarioID).OnDelete(DeleteBehavior.NoAction);
+            builder.HasOne(x => x.Producto).WithMany().HasForeignKey(x => x.ProductoID).OnDelete(DeleteBehavior.NoAction);
+        }
+    }
+}
