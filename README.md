@@ -78,4 +78,8 @@ dotnet run
 ---
 
 ## 📜 License
-This project is open-source. Feel free to use, modify, and build upon it for personal or commercial use.
+
+This project is licensed under the MIT License.
+See the [`LICENSE`](LICENSE) file for details.
+
+Copyright © 2026 Eduardo José Brenes Pérez.
